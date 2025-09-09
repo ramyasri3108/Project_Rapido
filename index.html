@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapido - Bharat Moves On Rapido!</title>
+    <style>
+        
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #ffffff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* -------*/
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    padding: 1rem 0;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    width: 24px;
+    height: 24px;
+    background: #FFD700;
+    border-radius: 4px;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    text-transform: lowercase;
+}
+
+.logo-img {
+    height: 40px;
+    width: auto;
+}
+
+.nav {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #333;
+    font-weight: 400;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #FFD700;
+}
+
+
+.mobile-menu-checkbox {
+    display: none;
+}
+
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 4px;
+}
+
+.hamburger-line {
+    width: 25px;
+    height: 2px;
+    background: #333;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.overlay-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+.mobile-menu-card {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 100vh;
+    background: white;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    padding: 2rem;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+}
+
+.mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.mobile-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mobile-menu-close {
+    font-size: 2rem;
+    color: #333;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.mobile-nav-link {
+    color: #333;
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+    transition: color 0.3s ease;
+}
+
+.mobile-nav-link:hover {
+    color: #FFD700;
+}
+
+/*---------------------- */
+.mobile-menu-checkbox:checked ~ .mobile-menu-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu-checkbox:checked ~ .mobile-menu-overlay .mobile-menu-card {
+    transform: translateX(0);
+}
+
+/* ---------------- */
+.hero {
+    background-image: url(images/map.webp);
+    padding: 70px 0 50px;
+    text-align: center;
+    position: relative;
+}
+
+.hero-content {
+    position: relative;
+}
+
+.hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #000;
+}
+
+.ride-booking-form {
+    
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border: 1px solid #e0e0e0;
+    
+}
+.ride-booking-form:hover{
+    background:rgb(9, 198, 219);
+    transform: translateY(-2px);
+}
+.form-group {
+     
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+    background: #fafafa;
+}
+.form-group:hover{
+    background:black;
+    transform: translateY(-2px);
+}
+.form-group:focus-within {
+    border-color: #FFD700;
+    background: white;
+}
+
+.form-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.pickup-icon {
+    
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="%23666" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1C8.5 1 5.7 3.8 5.7 7.3c0 5.5 6.3 15.7 6.3 15.7s6.3-10.2 6.3-15.7C18.3 3.8 15.5 1 12 1z"/></svg>') center/contain no-repeat;
+}
+
+.drop-icon {
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="%23666" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1C8.5 1 5.7 3.8 5.7 7.3c0 5.5 6.3 15.7 6.3 15.7s6.3-10.2 6.3-15.7C18.3 3.8 15.5 1 12 1z"/></svg>') center/contain no-repeat;
+}
+
+.form-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #c60606;
+    background: transparent;
+}
+
+.form-input::placeholder {
+    color: #888;
+}
+
+.book-ride-btn {
+    background: #FFD700;
+    color: #000;
+    border: none;
+    padding: 16px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.book-ride-btn:hover {
+    background:green;
+    transform: translateY(-2px);
+}
+
+.services {
+    padding: 80px 0;
+    background: whitesmoke;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #000;
+
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.service-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem 1rem;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.service-card:hover {
+    transform: translateY(-20px);
+    box-shadow: 0 8px 25px yellowgreen;
+}
+
+.service-image {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1rem;
+    border-radius: 12px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.bike-img {
+background-image: url(images/bike.webp);
+    position: relative;
+}
+
+.auto-img {
+    background-image: url(images/auto.png);
+    position: relative;
+}
+
+
+.auto-share-img {
+    background-image: url(images/autoshare.webp);
+    position: relative;
+}
+
+.parcel-img {
+    background-image: url(images/parcel.webp);
+    position: relative;
+}
+
+
+.cab-economy-img {
+    background-image: url(images/car\ eco.webp);
+    position: relative;
+}
+
+.cab-premium-img {
+   background-image: url(images/carpremiuim.webp);
+    position: relative;
+}
+
+
+.service-card h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #000;
+    margin: 0;
+}
+
+/* ---------------- */
+.quick-rides, .earnings {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.earnings {
+    background: #f8f9fa;
+}
+
+
+.text-content h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+
+
+.cta-btn:hover {
+    background: #FFC107;
+    transform: translateY(-1px);
+}
+
+.feature-image {
+    width: 100%;
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.content-grid.reverse {
+    direction: rtl;
+}
+
+.content-grid.reverse > * {
+    direction: ltr;
+}
+
+.text-content {
+    padding: 20px;
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.image-item {
+    border-radius: 45px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.image-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.image-item:hover img {
+    transform: scale(1.05);
+}
+
+
+.quick-rides {
+    padding: 80px 0;
+    background: #f8f9fa;
+}
+
+.flexible-hours {
+    padding: 80px 0;
+    background: white;
+}
+
+
+.safety {
+    padding: 80px 0;
+    background: #f8f9fa;
+}
+
+.safety-image {
+    text-align: center;
+}
+
+.safety-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.know-more-link {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.know-more-link:hover {
+    color: #000000;
+}
+
+/* */
+.cta-btn {
+    background: #1a1a1a;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cta-btn:hover {
+    background: #333;
+    transform: translateY(-2px);
+}
+
+
+/* --------------- */
+.download {
+    background: black;
+    padding: 80px 0;
+    text-align: center;
+
+}
+.download h2{
+    color: white;
+}
+.download-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin: 50px 0;
+}
+
+.download-option {
+    background:white;
+    padding: 30px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.3s ease;
+}
+
+.download-option:hover {
+    transform: translateY(-5px);
+}
+
+
+.app-logo-img {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 03px;
+    object-fit: contain;
+    border-radius: 03px;
+    background:white;
+    padding: 2px;
+}
+
+.app-logo-img.captain {
+    filter: none;
+}
+
+.app-info h3 {
+    color:black;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.store-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.store-btn img {
+    height: 40px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.store-btn:hover img {
+    transform: scale(1.05);
+}
+
+
+.social-media {
+    margin-top: 40px;
+}
+
+.social-link {
+    color: white;
+    font-size: 1.5rem;
+    margin: 0 15px;
+    transition: color 0.3s ease;
+}
+
+.social-link:hover {
+    color: #FFD700;
+}
+
+
+
+/* ------ */
+.footer {
+    background: #f8f9fa;
+    padding: 60px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-logo-img {
+    height: 40px;
+    width: auto;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.footer-link {
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #FFD700;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #e9ecef;
+    color: #666;
+}
+
+/* -------------------------------- */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .content-grid.reverse {
+        direction: ltr;
+    }
+    
+    .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+    }
+    
+    .download-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    /* ===================== */
+    .nav {
+        display: none;
+    }
+    
+    /* -------------------------------*/
+    .mobile-menu-toggle {
+        display: flex !important;
+    }
+    
+    .header .container {
+        justify-content: space-between;
+    }
+    
+    
+    .mobile-menu-card {
+        width: 80%;
+        max-width: 300px;
+    }
+    
+    .mobile-menu-header {
+        padding: 20px 16px;
+    }
+    
+    .mobile-nav-link {
+        padding: 16px 20px;
+        font-size: 15px;
+    }
+}
+
+/* ----------------------------*/
+@media (min-width: 769px) {
+    .mobile-menu-overlay {
+        display: none !important;
+    }
+    
+    .mobile-menu-toggle {
+        display: none !important;
+    }
+    
+    .mobile-menu-checkbox {
+        display: none !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .ride-booking-form {
+        padding: 20px;
+        margin: 0 20px;
+    }
+    
+    .image-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* ----------- */
+    .mobile-menu-card {
+        width: 85%;
+        max-width: 280px;
+    }
+    
+    .mobile-menu-header {
+        padding: 16px 12px;
+    }
+    
+    .mobile-logo .logo-text {
+        font-size: 20px;
+    }
+    
+    .mobile-logo .logo-icon {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .mobile-nav-link {
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+    
+    .mobile-menu-close {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+           <div class="logo">
+                <div class="logo-icon"></div>
+                <span class="logo-text">rapido</span>
+            </div>
+            <nav class="nav">
+                <a href="home" class="nav-link">Home</a>
+                <a href="about" class="nav-link">About Us</a>
+                <a href="careers" class="nav-link">Careers</a>
+                <a href="safety" class="nav-link">Safety</a>
+                <a href="blog" class="nav-link">Blog</a>
+                <a href="press" class="nav-link">Press</a>
+            </nav>
+            <div class="header-actions">
+                <input type="checkbox" id="mobile-menu-toggle" class="mobile-menu-checkbox">
+                <label for="mobile-menu-toggle" class="mobile-menu-toggle">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </label>
+                <div class="mobile-menu-overlay">
+                    <label for="mobile-menu-toggle" class="overlay-background"></label>
+                    <div class="mobile-menu-card">
+                        <div class="mobile-menu-header">
+                            <div class="mobile-logo">
+                                <div class="logo-icon"></div>
+                                <span class="logo-text">rapido</span>
+                            </div>
+                            <label for="mobile-menu-toggle" class="mobile-menu-close">×</label>
+                        </div>
+                        <nav class="mobile-nav">
+                            <a href="home" class="mobile-nav-link">Home</a>
+                            <a href="about" class="mobile-nav-link">About Us</a>
+                            <a href="careers" class="mobile-nav-link">Careers</a>
+                            <a href="safety" class="mobile-nav-link">Safety</a>
+                            <a href="blog" class="mobile-nav-link">Blog</a>
+                            <a href="press" class="mobile-nav-link">Press</a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Bharat Moves On Rapido!</h1>
+                <div class="ride-booking-form">
+                    <div class="form-group">
+                        <div class="form-icon pickup-icon"></div>
+                        <input type="text" placeholder="Please enter pickup location" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <div class="form-icon drop-icon"></div>
+                        <input type="text" placeholder="Please enter drop location" class="form-input">
+                    </div>
+                    <button class="book-ride-btn">Book Ride</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image bike-img"></div>
+                    <h3>Bike</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-image auto-img"></div>
+                    <h3>Auto</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-image auto-share-img"></div>
+                    <h3>Auto Share</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-image parcel-img"></div>
+                    <h3>Parcel</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-image cab-economy-img"></div>
+                    <h3>Cab Economy</h3>
+                </div>
+                <div class="service-card">
+                    <div class="service-image cab-premium-img"></div>
+                    <h3>Cab Premium</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="quick-rides">
+        <div class="container">
+            <div class="content-grid">
+                <div class="text-content">
+                    <h2 class="section-title">Get Quick Rides, Low Fares</h2>
+                    <p class="section-description">In Rapido we ensure our customers get rides quickly at the most affordable prices.</p>
+                    <button class="cta-btn">Book a ride →</button>
+                </div>
+                <div class="image-grid">
+                    <div class="image-item">
+                        <img src="images/auto.png" alt="Auto rickshaw with passengers">
+                    </div>
+                    <div class="image-item">
+                        <img src="images/parcel.webp" alt="Delivery driver with parcel">
+                    </div>
+                    <div class="image-item">
+                        <img src="images/bike.webp" alt="Two people on motorcycle">
+                    </div>
+                    <div class="image-item">
+                        <img src="images/car eco.webp" alt="Women with shopping bags in car">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="flexible-hours">
+        <div class="container">
+            <div class="content-grid reverse">
+                <div class="image-grid">
+                    <div class="image-item">
+                        <img src="images/fh.png" alt="Man on scooter with cash">
+                    </div>
+                    <div class="image-item">
+                        <img src="images/fh2.jpg" alt="Auto driver with smartphone">
+                    </div>
+                    <div class="image-item">
+                        <img src="images/fh3.jpg" alt="Rapido workers">
+                    </div>
+                    <div class="image-item">
+                        <img src="images/fh4.jpg" alt="Driver in car with cash">
+                    </div>
+                </div>
+                <div class="text-content">
+                    <h2 class="section-title">Flexible Hours & High Earnings</h2>
+                    <p class="section-description">Join as a Rapido captain and earn on your own terms. Drive whenever you want.</p>
+                    <button class="cta-btn">Start Earning →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="safety">
+        <div class="container">
+            <div class="content-grid">
+                <div class="text-content">
+                    <h2 class="section-title">Safety for all</h2>
+                    <p class="section-description">At Rapido, your safety is our priority. We're dedicated to making every ride safe and comfortable.</p>
+                    <a href="#" class="know-more-link">Know More ></a>
+                </div>
+                <div class="safety-image">
+                    <img src="images/safety.jpg" alt="Rapido driver with helmet">
+                </div>
+            </div>
+        </div>
+    </section>
+        <section class="safety">
+        <div class="container">
+            <div class="content-grid">
+                <div class="text-content">
+                    <h2 class="section-title">Safety for all</h2>
+                    <p class="section-description">In line with our Safety First philosophy, we have been 
+conducting a stringent Four-step Background Verification of 
+every Captain on our platform since 2016</p>
+                    <a href="#" class="know-more-link">Know More ></a>
+                </div>
+                <div class="safety-image">
+                    <img src="images/safety 2.jpg" alt="Rapido driver with helmet">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="download">
+        <div class="container">
+            <h2 class="section-title white">Download Now </h2>
+            <div class="download-options">
+                <div class="download-option">
+                    <div class="app-logo">
+                        <img src="images/logo.svg" alt="Rapido" class="app-logo-img">
+                    </div>
+                    <div class="app-info">
+                        <h3>Rapido: Bike-Taxi, Auto & Cabs</h3>
+                       
+                    </div>
+                </div>
+                <div class="download-option">
+                    <div class="app-logo">
+                        <img src="images/captain.jpg" alt="Rapido Captain" class="app-logo-img captain">
+                    </div>
+                    <div class="app-info">
+                        <h3>Rapido Captain: Drive & Earn</h3>
+
+                    </div>
+                </div>
+            </div>
+            <div class="social-media">
+                <a href="#" class="social-link"><img src="images/instagram.svg" alt=""></a>
+                <a href="#" class="social-link"><img src="images/twitter.svg" alt=""></a>
+                <a href="#" class="social-link"><img src="images/youtube.svg" alt=""></a>
+            </div>
+        </div>
+    </section>
+   <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-logo">
+                        <img src="images/logo.svg" alt="Rapido" class="footer-logo-img">
+                    </div>
+                    <div class="footer-links">
+                        <a href="#" class="footer-link">Home</a>
+                        <a href="about.html" class="footer-link">About Us</a>
+                        <a href="careers.html" class="footer-link">Careers</a>
+                        <a href="safety.html" class="footer-link">Safety</a>
+                        <a href="blog.html" class="footer-link">Blog</a>
+                        <a href="press.html" class="footer-link">Press</a>
+                        <a href="privacy"  class="footer-link">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 Rapido Transportation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+</body>
+</html>
